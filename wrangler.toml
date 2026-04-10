@@ -1,0 +1,28 @@
+name = "price-scrapper"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+# D1 Database for price history
+[[d1_databases]]
+binding = "DB"
+database_name = "price-scrapper-db"
+database_id = "761ab932-be51-4aa1-9c5a-d14d59b95390"
+
+# KV for caching
+[[kv_namespaces]]
+binding = "CACHE"
+id = "9dd5247751594f069a07eeea5765145c"
+
+# Cron triggers - runs every 2 hours (free plan allows 5 triggers)
+[triggers]
+crons = ["0 */2 * * *"]
+
+[vars]
+# Set your notification webhook URL (Discord or Telegram)
+DISCORD_WEBHOOK_URL = ""
+# Price drop threshold percentage to trigger alert (e.g., 50 = 50% drop)
+PRICE_DROP_THRESHOLD = "50"
+# Cloudflare account ID (needed for Browser Rendering API)
+CF_ACCOUNT_ID = "eb53e1251998d3db51dba0e0630a5444"
+# Browser Rendering API token
+CF_API_TOKEN = ""
